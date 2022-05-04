@@ -130,7 +130,7 @@ Anchors are non-ascii characters that are defined and used as labels to make the
 
 For example
 
-        RegexNode.define("<test>");
+        RegexNode.define("<world>");
 
 
 ### Set defaults
