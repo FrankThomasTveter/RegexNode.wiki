@@ -103,10 +103,7 @@ gives the result `Hello WXrld` as expected.
 
 The `originalText` can be in _tree-format_, for instance 
 
-        RegexNode regex=new RegexNode("Groot:foo foo foo ¤ foo foo ¤;"
-                                          + "comment:<comment with foo>;"
-                                          + "comment:<more comments with foo>;",
-                                          ':',';','¤');
+        RegexNode regex=new RegexNode("helloworld:¤ ¤;hello:Hello;world:World;",':',';','¤');
 
 ### Anchors
 Anchors are non-ascii characters that are defined and used as labels to make the labels unique. 
