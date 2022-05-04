@@ -363,6 +363,42 @@ instance `uhideAll`. Only "hiding" parts of an existing label causes an error.
         boolean hasStructure()
         boolean hasStructure(String... path)
 
+### Temporarily unfold parts of tree
+
+You may _unfold_ a tree structure so that you may match patterns across several nodes at once. 
+Later you may re-fold and re-create the tree structure again.
+
+        boolean isunfolded()
+        void unfold(String slabel,String elabel)
+        boolean unfoldAll(String slabel,String elabel)
+        boolean unfoldAll(String slabel,String elabel,String... path)
+        boolean unfoldParentAll(String slabel,String elabel)
+        boolean unfoldParentAll(String slabel,String elabel,String... path)
+        boolean unfoldParentAll(ArrayList<RegexNode>  nodeList, String slabel, String elabel, String[] name1, String... name2)
+        boolean unfoldParentAll(ArrayList<RegexNode>  nodeList, String slabel, String elabel, String... path)
+        boolean unfoldParentAll(RegexNode  cNode, String slabel, String elabel)
+        boolean unfoldParentAll(RegexNode  cNode, String slabel, String elabel, String[] name1, String... name2)
+        boolean unfoldParentAll(RegexNode  cNode, String slabel, String elabel, String... path)
+        boolean unfoldParent(RegexNode child, String slabel, String elabel)
+        boolean unfoldParent(RegexNode child, String slabel, String elabel, String... path)
+        boolean unfoldParent(RegexNode child, String slabel, String elabel, int targetlevel, String... path)
+        void fold()
+        void fold(String label)
+        boolean foldAll()
+        boolean foldAll(String label,String... path)
+        boolean setLabelUnPaired(String slabel, String elabel, String[] name1, String... name2)
+        boolean setLabelUnPaired(String slabel, String elabel, String... path)
+        boolean setLabelUnPaired(String slabel, String elabel, int targetlevel, String[] name1, String... name2)
+        boolean setLabelUnPaired(String slabel, String elabel, int targetlevel, String... path)
+        boolean foldPaired()
+        boolean foldPaired(String label,String... path)
+        RegexNode addUnFolded(RegexNode startNode, RegexNode endNode)
+        RegexNode addUnFolded(String nodeName, String startLabel,
+        RegexNode addUnFolded(String nodeName, String startLabel, String endLabel,
+        RegexNode addUnFolded(String nodeName, String label, String startLabel, String endLabel,
+        RegexNode getEndFoldNode()
+        RegexNode getStartFoldNode()
+
 ### Remove or re-arrange child nodes
         boolean rmNode()
         boolean rmNode(String label)
@@ -479,38 +515,6 @@ A plan describes how the
         void copy(RegexNode blueprint)
         RegexNode duplicateOld()
 
-### Temporarily unfold parts of tree
-
-        boolean isunfolded()
-        void unfold(String slabel,String elabel)
-        boolean unfoldAll(String slabel,String elabel)
-        boolean unfoldAll(String slabel,String elabel,String... path)
-        boolean unfoldParentAll(String slabel,String elabel)
-        boolean unfoldParentAll(String slabel,String elabel,String... path)
-        boolean unfoldParentAll(ArrayList<RegexNode>  nodeList, String slabel, String elabel, String[] name1, String... name2)
-        boolean unfoldParentAll(ArrayList<RegexNode>  nodeList, String slabel, String elabel, String... path)
-        boolean unfoldParentAll(RegexNode  cNode, String slabel, String elabel)
-        boolean unfoldParentAll(RegexNode  cNode, String slabel, String elabel, String[] name1, String... name2)
-        boolean unfoldParentAll(RegexNode  cNode, String slabel, String elabel, String... path)
-        boolean unfoldParent(RegexNode child, String slabel, String elabel)
-        boolean unfoldParent(RegexNode child, String slabel, String elabel, String... path)
-        boolean unfoldParent(RegexNode child, String slabel, String elabel, int targetlevel, String... path)
-        void fold()
-        void fold(String label)
-        boolean foldAll()
-        boolean foldAll(String label,String... path)
-        boolean setLabelUnPaired(String slabel, String elabel, String[] name1, String... name2)
-        boolean setLabelUnPaired(String slabel, String elabel, String... path)
-        boolean setLabelUnPaired(String slabel, String elabel, int targetlevel, String[] name1, String... name2)
-        boolean setLabelUnPaired(String slabel, String elabel, int targetlevel, String... path)
-        boolean foldPaired()
-        boolean foldPaired(String label,String... path)
-        RegexNode addUnFolded(RegexNode startNode, RegexNode endNode)
-        RegexNode addUnFolded(String nodeName, String startLabel,
-        RegexNode addUnFolded(String nodeName, String startLabel, String endLabel,
-        RegexNode addUnFolded(String nodeName, String label, String startLabel, String endLabel,
-        RegexNode getEndFoldNode()
-        RegexNode getStartFoldNode()
 
 
 ### Ignore parts of the tree
