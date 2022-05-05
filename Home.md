@@ -301,8 +301,8 @@ processed and the original text replaced `replace` following the same syntax.
 Here is an example:
 
         while (regex.seek("( <world>)")) {
-	    RegexNode world=regex.hide("wrld","WORLD",1);
-	    RegexNode wrld=regex.getFirstNode("$","helloworld","*");
+            RegexNode world=regex.hide("wrld","WORLD",1);
+            RegexNode wrld=regex.getFirstNode("$","helloworld","*");
             System.out.format("World text: %s\n", wrld.getText());
         };
 
@@ -399,6 +399,13 @@ Later you may re-fold and re-create the tree structure again.
         RegexNode getEndFoldNode()
         RegexNode getStartFoldNode()
 
+### Copy `RegexNode`
+
+
+        RegexNode duplicate()
+        RegexNode duplicate(RegexNode parentNode)
+        void copy(RegexNode blueprint)
+
 ### Remove or re-arrange child nodes
         boolean rmNode()
         boolean rmNode(String label)
@@ -441,7 +448,7 @@ Later you may re-fold and re-create the tree structure again.
 
 ### Manipulate the `RegexNode` content text
 
-A plan describes how the 
+A plan describes how the text was shifted when substrings were replaced by labels.
 
         int getParentStartIndex()
         int getParentEndIndex()
@@ -488,6 +495,8 @@ A plan describes how the
 
 ### Mark label for delayed processing
 
+You may mark labels with a prefex and suffix. If these are null, any earlier marks are removed.
+
         boolean markLabelAll(String... name2)
         boolean markLabelAll(String startmark, String endmark, String[] name1, String... name2)
         boolean markLabelAll(String startmark, String endmark, String... path)
@@ -508,13 +517,8 @@ A plan describes how the
 
 ### Translate text strings
 
-
         String translate()
         String translate(String replacementText)
-
-        void copy(RegexNode blueprint)
-        RegexNode duplicateOld()
-
 
 
 ### Ignore parts of the tree
