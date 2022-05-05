@@ -208,6 +208,8 @@ may be replaced by a label which can be empty. The label is available for later 
 The "hidden" text is assigned a name ("node") so that it can be "unhidden" later for instance
 by `unhide`. When text is "unhidden" it replaces the corresponding label again. 
 
+Text that has not been "hidden" yet, can be "hidden" using `hideTheRest()`.  
+
         boolean hideNode()
         boolean hideNode(String newNode)
         boolean hideNode(String newNode,String label)
@@ -527,10 +529,8 @@ The "ignore"-feature can be used to make only certain nodes visible to the proce
 node tree, for instance if a more general pattern may match already nodeged patterns that 
 should not be processed by `hideAll`. Ignored nodes are not processed by 
 `hideAll`, `replaceAll` and `unhideAll`. The "ignore" status of 
-a node can be retrieved by `getIgnore`. Text is by default "ignored", while new 
-nodes are be default "unignored". Text that has not been "hidden" yet containing
-nodes that are ignored can be "hidden" using `hideTheRest`.  Specific nodes can be 
-"ignored" by `ignore`. 
+a node can be retrieved by `getIgnore`. New nodes are be default "unignored". 
+Specific nodes can be "ignored" by `ignore`. 
 
         void ignore()
         RegexNode ignoreAll()
