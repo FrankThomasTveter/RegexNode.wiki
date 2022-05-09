@@ -22,34 +22,35 @@ become increasingly complicated and difficult to maintain.
 
 The purpose of `RegexNode` is to simplify the processing of complicated regex by breaking the string into a tree structure.
 The user can then customize which parts of the tree structure to manipulate.
+Finally, the user may collapse the tree structure and retrieve the resulting text string.
 
 
 ## Creating a "Hello world" `RegexNode`
 
 The `RegexNode` library is written in `java`. You may create a `RegexNode` using
 
-      	RegexNode regex=new RegexNode("Hello World");
+        RegexNode regex=new RegexNode("Hello World");
 
 You may retrieve the `Hello World` string using `getText()`, for instance
 
-	String result = regex.getText();      // "Hello World"
+        String result = regex.getText();      // "Hello World"
 
 Each `RegexNode` has a name which can be set using `setNodeName()`, for instance
 
-	regex.setNodeName("helloworld");
+        regex.setNodeName("helloworld");
 
 Next we define some _labels_ to use in the parent text, instead of the text contained in the child nodes
 
-	RegexNode.define("<hello>","HHH");
-	RegexNode.define("<world>");
+        RegexNode.define("<hello>","HHH");
+        RegexNode.define("<world>");
 
 The first _label_ named `"<hello>"` has the value `"HHH"`, while the second _label_ named `"<world>"` has a binary value set by the system.
 The binary value will not appear naturally in a normal text.
 
 Let us create child nodes of text that matches the _regex_ `H\w*` or `W\w*`
 
-	regex.node("hhh").label("<hello>").hideAll("H\\w*");
-	regex.node("www").label("<world>").hideAll("W(\\w*)");
+        regex.node("hhh").label("<hello>").hideAll("H\\w*");
+        regex.node("www").label("<world>").hideAll("W(\\w*)");
 
 The default processing node name is set using the function `node()`.
 The default processing path is `"*"` which simply means 'any node'. 
@@ -58,7 +59,7 @@ The default path can be changed with the function `path()`.
 
 Note the group captured above in the _regex_ `W(\\w*)`, we may create a node for this group using
 
-	regex.node("text").label("plain text").path("www").hideNodeGroup(1);
+        regex.node("text").label("plain text").path("www").hideNodeGroup(1);
 
 You may ignore a node using the functions `ignoreAll("hhh")` and later `unignoreAll()`. 
 Ignored nodes are not processed.
@@ -77,7 +78,7 @@ The `RegexNode` tree can be visualized using `toString()`, which in our case wil
 We observe that the text in the root node (named "helloworld") contains a white space and reference to two children.
 The child named "hhh" contains the text "Hello" and is ignored, while the child "www" contains a branch with the text "World".
 
-We may further manipulate by for instance `regex.replaceAll("o","X");` which yields `WXrld` in the `www`-branch.
+We may further manipulate by for instance `regex.path("www").replaceAll("o","X");` which yields `WXrld` in the `www`-branch.
 
 Finally use `unhideAll()` to retrieve the resulting string, for instance
 
@@ -154,7 +155,7 @@ For example
 
 Example:
 
-	regex.label("<world>");
+        regex.label("<world>");
 
 
 ### Convert to and from _tree-format_
@@ -167,7 +168,7 @@ Example:
 
 Example:
 
-	regex.decode("helloworld:¤ ¤;hello:Hello;world:World;",':',';','¤')
+        regex.decode("helloworld:¤ ¤;hello:Hello;world:World;",':',';','¤')
 
 
 ### Debugging system
@@ -244,36 +245,51 @@ Text that has not been "hidden" yet, can be "hidden" using `hideTheRest()`.
         RegexNode hideAll(String node,String patternText)
         RegexNode hideAll(String node,String patternText,String label)
         RegexNode hideAll(String node, String patternText, String label, 
-        boolean hideLoop(String patternText)
-        boolean hideLoop(String node, String patternText)
-        boolean hideLoop(String node, String patternText, String label)
-        boolean hideLoop(String node, String patternText, String label, 
-        boolean hideLoop(String node, String patternText, String label, 
+        boolean hideAny(String patternText)
+        boolean hideAny(String node, String patternText)
+        boolean hideAny(String node, String patternText, String label)
+        boolean hideAny(String node, String patternText, String label, 
+        boolean hideAny(String node, String patternText, String label, 
         RegexNode hideTheRest()
         RegexNode hideTheRest(String node)
         boolean hideTheRest(String node, String label)
-        boolean hideTheRestAll()
-        boolean hideTheRestAll(String node)
-        boolean hideTheRestAll(String node,String label)
-        boolean hideTheRestAll(String[] path)
-        boolean hideTheRestAll(String node, String label, String[] name1, String... name2)
-        boolean hideTheRestAll(String node, String label, String... path)
+        RegexNode hideTheRestAll()
+        RegexNode hideTheRestAll(String node)
+        RegexNode hideTheRestAll(String node,String label)
+        RegexNode hideTheRestAll(String[] path)
+        RegexNode hideTheRestAll(String node, String label, String[] name1, String... name2)
+        RegexNode hideTheRestAll(String node, String label, String... path)
+        boolean hideTheRestAny()
+        boolean hideTheRestAny(String node)
+        boolean hideTheRestAny(String node,String label)
+        boolean hideTheRestAny(String[] path)
+        boolean hideTheRestAny(String node, String label, String[] name1, String... name2)
+        boolean hideTheRestAny(String node, String label, String... path)
 
         RegexNode unhide()
         RegexNode unhide(String[] name1, String... name2)
         RegexNode unhide(String... path)
-        boolean unhideAll()
-        boolean unhideAll(String[] name1, String... name2)
-        boolean unhideAll(String... path)
-        boolean unhideAll(Integer level)
-        boolean unhideAll(Integer level, String[] name1, String... name2)
-        boolean unhideAll(Integer level, String... path)
+        RegexNode unhideAll()
+        RegexNode unhideAll(String[] name1, String... name2)
+        RegexNode unhideAll(String... path)
+        RegexNode unhideAll(Integer level)
+        RegexNode unhideAll(Integer level, String[] name1, String... name2)
+        RegexNode unhideAll(Integer level, String... path)
+        boolean unhideAny()
+        boolean unhideAny(String[] name1, String... name2)
+        boolean unhideAny(String... path)
+        boolean unhideAny(Integer level)
+        boolean unhideAny(Integer level, String[] name1, String... name2)
+        boolean unhideAny(Integer level, String... path)
 
 Example:
 
         regex.hideAll( "www", "W(\\w*)","<world>","$","helloworld");
-	regex.node("www").label("<world>").path("$","helloworld").hideAll("W(\\w*)");
-	regex.unhideAll("*");
+        regex.node("www").label("<world>").path("$","helloworld").hideAll("W(\\w*)");
+        regex.unhideAll("*");
+        if (regex.path("www").hideAny("[A-Z]")) {
+            // found capital letter in a www-node
+        };
 
 
 ### Find child nodes
@@ -559,8 +575,7 @@ The location is the numerical position in the tree.
         void setAttribute(String attName, Object attObject)
         int setAttributeAll(Object attObject)
         int setAttributeAll(String attName, Object attObject)
-        int setAttributeAll(Object attObject, String... path)
-        int setAttributeAll(String attName, Object attObject, String... path)
+        int setAttributeAll(String attName, Object attObject, String[] name1, String... name2)
         int addAttributeAll(String attName, Object attObject, String... path)
         void addAttribute(String attName, Object attObject)
         int countAttribute(String attName)
